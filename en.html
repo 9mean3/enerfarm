@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="expanded.css">
   <script src="main.js" defer></script>
 </head>
 <body id="top">
@@ -21,6 +22,8 @@
       <a href="#technology">Technology</a>
       <a href="#solutions">Solutions</a>
       <a href="#projects">Projects</a>
+      <a href="#partnership">AX/DX</a>
+      <a href="#faq">FAQ</a>
       <a class="mobile" href="#contact">Contact<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
     <div class="tools">
@@ -33,7 +36,8 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
+
   <section class="hero" aria-label="EnerFarm highlights">
     <div class="scenes">
       <img src="assets/tomato.webp" alt="" class="active" fetchpriority="high">
@@ -42,22 +46,22 @@
     </div>
     <div class="wrap stage" aria-live="polite">
       <div class="slide">
-        <p class="kicker">Smart Farm Solutions</p>
-        <h1>Save energy.<br>Grow healthy crops.</h1>
+
+        <h1>Save energy.<br><span>Grow healthy crops.</span></h1>
         <p class="lead">EnerFarm manages greenhouse heating, cooling and growing conditions together.</p>
-        <a href="#solutions" class="primary">Explore solutions<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a href="#solutions" class="primary">Explore solutions<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="second" href="#cycle">A day inside<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
       </div>
       <div class="slide" hidden>
-        <p class="kicker">Thermal Energy Storage</p>
+
         <h2>Store only the heat<br>your crops need.</h2>
         <p class="lead">We use stored heat and forecast demand to schedule heating and cooling.</p>
-        <a href="#technology" class="primary">Explore technology<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a href="technology-en.html#storage" class="primary">Explore technology<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="slide" hidden>
-        <p class="kicker">Climate Control</p>
+
         <h2>Local control,<br>even when offline.</h2>
         <p class="lead">A local controller manages the greenhouse with an independent backup on standby.</p>
-        <a href="#technology" class="primary">Explore controls<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a href="technology-en.html#control" class="primary">Explore controls<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
     <div class="wrap controls">
@@ -69,21 +73,33 @@
   </section>
   <section id="about" class="wrap block split">
     <div>
-      <p class="kicker">About EnerFarm</p>
+
       <h2>Energy and climate control<br>for greenhouses</h2>
-      <p class="copy">Based in Gongju, South Korea, EnerFarm develops integrated greenhouse controls to help growers lower heating and cooling costs, protect crops during equipment failures and keep using their existing systems.</p>
-      <a class="text-link" href="#technology">Explore our technology<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <p class="copy">Based in Gongju, South Korea, EnerFarm draws on KMET’s experience in automation and mechanical systems. We develop integrated greenhouse controls to help growers lower heating and cooling costs, protect crops during equipment failures and keep using their existing systems.</p>
+      <dl><div><dt>CEO</dt><dd>Jeongseong Ha</dd></div><div><dt>Founded</dt><dd>December 1, 2026</dd></div></dl>
     </div>
     <img class="feature" src="assets/farm.webp" loading="lazy" alt="Illustration of a greenhouse with thermal storage tanks">
   </section>
+  <section id="cycle" data-phase="0">
+ <div class="wrap block split">
+ <div><h2>A day in the greenhouse</h2>
+ <div class="phase" role="group" aria-label="Choose a time of day"><button type="button" aria-pressed="true" aria-controls="moment0">Sunrise</button><button type="button" aria-pressed="false" aria-controls="moment1">Daytime</button><button type="button" aria-pressed="false" aria-controls="moment2">Sunset</button><button type="button" aria-pressed="false" aria-controls="moment3">Night</button></div>
+ <div aria-live="polite" class="moments"><div id="moment0" ><h3>Warm up around sunrise</h3><p class="copy">Over the hour before and after sunrise, the greenhouse shifts from the night setting to the daytime target. As sunlight warms the canopy, heating demand changes.</p></div><div id="moment1" hidden><h3>Adjust to changing sunlight</h3><p class="copy">Clear skies and cloud cover bring different amounts of heat. Solar radiation and indoor and outdoor temperatures guide adjustments during photosynthesis.</p></div><div id="moment2" hidden><h3>Ease into evening</h3><p class="copy">Daytime light levels inform how quickly the greenhouse cools after sunset, as plants move sugars from leaves to fruit and roots.</p></div><div id="moment3" hidden><h3>Plan for the night</h3><p class="copy">Heating forecasts based on weather and past use are compared with actual demand. The system checks the tank and replenishes only the shortfall.</p></div></div>
+ <p class="note">These examples vary by crop and greenhouse conditions.</p>
+ </div>
+ <div class="sun-scene" aria-hidden="true"><img loading="lazy" src="assets/dawn.webp" alt="">
+ <svg viewBox="0 0 500 190"><path d="M25 144 Q250 -86 475 144" stroke="white" opacity=".8" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+ <path d="M10 144H490" stroke="white" opacity=".5"/>
+ <g class="sun"><circle r="21" fill="#ffed92" opacity=".28"/><circle r="11" fill="#fff2b4"/></g></svg></div>
+ </div></section>
   <section id="technology">
     <div class="wrap block">
-      <p class="kicker">Technology</p>
+
       <h2>Core technologies</h2>
       <div class="tech-grid">
-        <article><img loading="lazy" src="assets/thermal.jpg" alt="Thermal storage"><h3>Thermal storage</h3><p class="copy">Temperature sensors at different tank depths and a heat meter show how much heat is available. Forecast demand guides how much more to store.</p></article>
-        <article><img loading="lazy" src="assets/pump.jpg" alt="Pressurized heating and cooling"><h3>Pressurized heating and cooling</h3><p class="copy">Pumps, pipes, valves and sensors come preassembled in one module to reduce on-site pipe fitting and welding.</p></article>
-        <article><img loading="lazy" src="assets/controller.jpg" alt="Backup climate control"><h3>Backup climate control</h3><p class="copy">Local controls manage temperature and ventilation without an internet connection. If the main controller fails, an independent safety controller takes over essential functions.</p></article>
+        <article><img loading="lazy" src="assets/thermal.jpg" alt="Thermal storage"><h3>Thermal storage</h3><p class="copy">Temperature sensors at different tank depths and a heat meter show how much heat is available. Forecast demand guides how much more to store.</p><a class="text-link" href="technology-en.html#storage">How it works<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
+        <article><img loading="lazy" src="assets/pump.jpg" alt="Pressurized heating and cooling"><h3>Pressurized heating and cooling</h3><p class="copy">Pumps, pipes, valves and sensors come preassembled in one module to reduce on-site pipe fitting and welding.</p><a class="text-link" href="technology-en.html#pump">How it works<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
+        <article><img loading="lazy" src="assets/touch.jpg" alt="Backup climate control"><h3>Backup climate control</h3><p class="copy">Local controls manage temperature and ventilation without an internet connection. If the main controller fails, an independent safety controller is designed to take over essential functions.</p><a class="text-link" href="technology-en.html#control">How it works<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
       </div>
       <p class="note">Equipment photos courtesy of EnerFarm and its affiliate KMET.</p>
     </div>
@@ -91,7 +107,7 @@
   <section id="solutions" class="wrap block split">
     <img class="feature" src="assets/sensor.webp" loading="lazy" alt="Illustration of a greenhouse climate sensor">
     <div>
-      <p class="kicker">Solutions</p>
+
       <h2>Solutions for your greenhouse</h2>
       <details name="types" open>
         <summary><span>Essential</span>Climate and safety</summary>
@@ -110,28 +126,35 @@
   <section id="projects">
     <div class="wrap block split">
       <div>
-        <p class="kicker">Projects</p>
+
         <h2>Greenhouse projects</h2>
         <p class="copy">EnerFarm’s affiliate KMET installed the heating and cooling supply systems at these sites.</p>
         <dl>
           <div><dt>Gimje, Jeonbuk</dt><dd>18,180 m²</dd></div>
           <div><dt>Goheung Smart Farm Innovation Valley</dt><dd>21,708 m²</dd></div>
-        </dl>
+        </dl><a class="text-link" href="projects-en.html">Compare the two sites<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
       <img class="feature" loading="lazy" src="assets/greenhouse.jpg" alt="Greenhouse exterior at a project site">
     </div>
   </section>
-</main>
+<section id="partnership"><div class="wrap block split">
+ <div><h2>Smart farm AX/DX partnerships</h2>
+ <p class="copy">Subject to project selection, EnerFarm plans to work with partners to digitize greenhouse records and test AI forecasts of energy demand.</p>
+ <a class="text-link" href="mailto:contact@enfarm.co.kr?subject=EnerFarm%20AX%2FDX">Discuss a pilot<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+ <ol><li>Record tank temperatures, heat flow and electricity use.</li><li>Forecast heat demand from weather and historical use.</li><li>Compare forecasts with measurements and test recovery times.</li></ol></div></section>
+ <section id="faq" class="wrap block split"><div><h2>Frequently asked questions</h2>
+ <a class="text-link" href="#contact">Contact EnerFarm<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div><div><details><summary>Can I keep my current equipment?</summary><p class="copy">The design uses existing PLC or DDC controllers and sensors where possible. Communication protocols and pipework determine which modules need to be added or replaced.</p></details><details><summary>Which system fits my greenhouse?</summary><p class="copy">Start with Essential for climate control and a backup controller. Consider Energy if you have a storage tank and want to schedule boilers or heat pumps.</p></details><details><summary>What if connectivity or power fails?</summary><p class="copy">Local control is designed to continue if the internet goes down. After a total power loss, the system checks sensors and settings before restarting once power returns.</p></details><details><summary>How much can I save?</summary><p class="copy">Savings vary by crop, floor area, insulation and heat source. EnerFarm plans to measure electricity consumption and delivered heat in field trials of the integrated system.</p></details><details><summary>Can I connect a waste heat source today?</summary><p class="copy">Waste heat recovery is planned for a later stage. Distance, supply temperature and piping costs determine feasibility. Heat exchangers keep the two water circuits separate.</p></details><details><summary>What should I share for a consultation?</summary><p class="copy">Tell us the site location, growing area, crops, equipment and operational challenges. Equipment photos and recent energy records are helpful if available.</p></details></div></section></main>
 <footer id="contact">
   <div class="wrap">
     <div class="reach">
-      <div><p class="kicker">Contact</p><h2>Get in touch</h2></div>
+      <div><h2>Get in touch</h2></div>
       <div>
         <a href="mailto:contact@enfarm.co.kr">contact@enfarm.co.kr <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="tel:+821089537989">+82 10 8953 7989 <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </div>
-    <div class="foot"><a href="#top" class="brand"><img src="assets/mark.svg" width="42" height="40" alt="">EnerFarm</a><span>EnerFarm　CEO Ha Jeong-seong　Gongju, South Korea</span><span>© EnerFarm</span><a class="circle" href="#top" aria-label="Back to top"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+    <div class="directory"><a class="plain" href="technology-en.html">Technology guide<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="plain" href="projects-en.html">Compare sites<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><p>Greenhouse and sensor illustrations are AI-generated. Equipment and project photos are from EnerFarm and KMET.</p></div>
+    <div class="foot"><a href="#top" class="brand"><img src="assets/mark.svg" width="42" height="40" alt="">EnerFarm</a><span>EnerFarm　CEO Jeongseong Ha　Gongju, South Korea</span><span>© EnerFarm</span><a class="circle" href="#top" aria-label="Back to top"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
   </div>
 </footer>
 </body>

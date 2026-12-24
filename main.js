@@ -1,7 +1,7 @@
 const header = document.querySelector('header');
 const menuButton = document.querySelector('#toggle');
 const links = [...document.querySelectorAll('nav a')];
-const sections = links.map(link => document.querySelector(link.hash));
+const sections = [...document.querySelectorAll('main > section[id],footer')];
 const languages = [...document.querySelectorAll('.languages a')];
 const hero = document.querySelector('.hero');
 const slides = document.querySelectorAll('.slide');
@@ -20,6 +20,7 @@ function showSlide(index) {
   meter.querySelector('b').textContent = String(slideIndex + 1).padStart(2, '0');
   meter.style.setProperty('--progress', (slideIndex + 1) * 100 / slides.length + '%');
 }
+if (hero) {
 showSlide([1, 2].includes(Number(params.get('slide'))) ? Number(params.get('slide')) : 0);
 document.querySelector('#prev').onclick = () => showSlide(slideIndex - 1);
 document.querySelector('#next').onclick = () => showSlide(slideIndex + 1);
@@ -36,6 +37,7 @@ hero.addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.6)) showSlide(slideIndex - Math.sign(dx));
   start = null;
 });
+}
 
 function setMenu(open) {
   header.classList.toggle('open', open);
@@ -66,7 +68,7 @@ function updateHeader() {
   if (currentSection === index) return;
   currentSection = index;
   links.forEach((link,i) => {
-    if (i === index) link.setAttribute('aria-current','location');
+    if (link.hash === '#' + sections[index]?.id) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   });
 }
@@ -79,7 +81,7 @@ window.addEventListener('load', updateHeader);
 window.addEventListener('hashchange', updateHeader);
 updateHeader();
 
-const models = [...document.querySelectorAll('details')];
+const models = [...document.querySelectorAll('#solutions details')];
 const model = models[Number(params.get('model'))];
 if (model) model.open = true;
 languages.forEach(link => link.addEventListener('click', event => {
@@ -88,9 +90,69 @@ languages.forEach(link => link.addEventListener('click', event => {
     return;
   }
   const url = new URL(link.href);
+  url.search = '';
   url.hash = sections[currentSection]?.id || '';
   if (slideIndex) url.searchParams.set('slide',slideIndex);
   const active = models.findIndex(item => item.open);
   if (active > 0) url.searchParams.set('model',active);
+  if (phase > 0) url.searchParams.set('phase',phase);
+  if (calculator) {
+    url.searchParams.set('demand', demand.value);
+    url.searchParams.set('stored', stored.value);
+  }
+  questions.forEach((item,i)=>{if (item.open) url.searchParams.append('q',i)});
   link.href = url;
 }));
+
+const questions = [...document.querySelectorAll('#faq details')];
+questions.forEach((item,i) => {item.open = params.getAll('q').includes(String(i))});
+const cycle = document.querySelector('#cycle');
+let phase = 0;
+if (cycle) {
+  const buttons = [...cycle.querySelectorAll('button')];
+  function selectPhase(index) {
+    phase = index;
+    cycle.dataset.phase = index;
+    buttons.forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i === index));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = i !== index;
+    });
+  }
+  buttons.forEach((button,i) => button.addEventListener('click', () => selectPhase(i)));
+  const initial = Number(params.get('phase'));
+  if (buttons[initial]) selectPhase(initial);
+}
+
+const calculator = document.querySelector('.calculator');
+const demand = document.querySelector('#demand');
+const stored = document.querySelector('#stored');
+if (calculator) {
+  function calculate() {
+    for (const field of [demand,stored]) {
+      const text = field.value + ' kWh';
+      field.setAttribute('aria-valuetext', text);
+      field.labels[0].querySelector('span').textContent = text;
+    }
+    calculator.querySelector('output').value = Math.max(0,demand.valueAsNumber - stored.valueAsNumber) + ' kWh';
+  }
+  for (const field of [demand,stored]) {
+    if (params.has(field.id)) field.value = params.get(field.id);
+    field.addEventListener('input',calculate);
+  }
+  calculate();
+}
+
+const dialog = document.querySelector('dialog');
+if (dialog) {
+  document.querySelectorAll('.photos button').forEach(button => {
+    button.addEventListener('click', () => {
+      const photo = button.querySelector('img');
+      dialog.querySelector('img').src = photo.src;
+      dialog.querySelector('p').textContent = photo.alt;
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click',event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
