@@ -3,40 +3,48 @@ const menuButton = document.querySelector('#toggle');
 const links = [...document.querySelectorAll('nav a')];
 const sections = [...document.querySelectorAll('main > section[id],footer')];
 const languages = [...document.querySelectorAll('.languages a')];
-const hero = document.querySelector('.hero');
-const slides = document.querySelectorAll('.slide');
-const scenes = document.querySelectorAll('.scenes img');
-const meter = document.querySelector('.meter');
 const params = new URLSearchParams(location.search);
-let slideIndex = 0;
 let currentSection;
-
-function showSlide(index) {
-  slideIndex = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.hidden = i !== slideIndex;
-    scenes[i].classList.toggle('active', i === slideIndex);
+let slideIndex = 0;
+const system = document.querySelector('.system');
+if (system) {
+  const panels = [...system.querySelectorAll('.view')];
+  const controls = [...system.querySelectorAll('[data-unit]')];
+  const options = [...system.querySelectorAll('.switchboard button')];
+  function selectUnit(index) {
+    slideIndex = index;
+    system.dataset.active = index;
+    panels.forEach((view, i) => view.hidden = i !== index);
+    controls.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.unit) === index)));
+  }
+  controls.forEach(button => {
+    const n = Number(button.dataset.unit);
+    button.addEventListener('click', () => {
+      selectUnit(n === slideIndex && button.classList.contains('pin') ? 0 : n);
+      if (system.getBoundingClientRect().top < -30) system.scrollIntoView({block:'start'});
+    });
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = {Home:0, End:3, ArrowRight:(n+1)%4, ArrowLeft:(n+3)%4}[event.key];
+      selectUnit(next);
+      options[next].focus({preventScroll:true});
+    });
   });
-  meter.querySelector('b').textContent = String(slideIndex + 1).padStart(2, '0');
-  meter.style.setProperty('--progress', (slideIndex + 1) * 100 / slides.length + '%');
-}
-if (hero) {
-showSlide([1, 2].includes(Number(params.get('slide'))) ? Number(params.get('slide')) : 0);
-document.querySelector('#prev').onclick = () => showSlide(slideIndex - 1);
-document.querySelector('#next').onclick = () => showSlide(slideIndex + 1);
-hero.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showSlide(slideIndex - 1);
-  if (event.key === 'ArrowRight') showSlide(slideIndex + 1);
-});
-let start;
-hero.addEventListener('touchstart', e => { start = e.touches[0] }, {passive:true});
-hero.addEventListener('touchend', e => {
-  if (!start) return;
-  const dx = e.changedTouches[0].clientX - start.clientX;
-  const dy = e.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.6)) showSlide(slideIndex - Math.sign(dx));
-  start = null;
-});
+  const initial = Number(params.get('slide'));
+  selectUnit(panels[initial] ? initial : 0);
+  const illustration = system.querySelector('.model');
+  let start;
+  illustration.addEventListener('touchstart', e => start = e.touches[0], {passive:true});
+  illustration.addEventListener('touchend', e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(55, Math.abs(end.clientY - start.clientY)*1.6)) {
+      selectUnit((slideIndex + (dx > 0 ? 3 : 1)) % 4);
+    }
+    start = null;
+  });
 }
 
 function setMenu(open) {
