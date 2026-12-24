@@ -41,6 +41,14 @@
   const draftLabel = t('도입 문의 초안 작성','Draft an inquiry');
   const contact = 'contact@enfarm.co.kr';
   const phone = t('010-8953-7989','+82 10 8953 7989');
+  const leaveLabel = t('AI에게 문의 남기기','Leave a message with AI');
+  const leaveButton = document.createElement('button');
+  leaveButton.id = 'leave-inquiry';
+  leaveButton.setAttribute('aria-controls','assistant');
+  leaveButton.setAttribute('aria-haspopup','dialog');
+  leaveButton.innerHTML = bubble + '<span>'+leaveLabel+'</span>' + icon('M3 12h18m-7-7 7 7-7 7');
+  $('.reach h2').after(leaveButton);
+  let opener = launcher;
   const destinations = {
     about:t('에너팜 소개','About EnerFarm'), cycle:t('온실의 하루','Greenhouse day'),
     technology:t('핵심 기술','Technology'), solutions:t('솔루션','Solutions'),
@@ -64,7 +72,7 @@
   }
   window.visualViewport?.addEventListener('resize',viewport);
   window.visualViewport?.addEventListener('scroll',viewport);
-  const avoid = [...document.querySelectorAll('.switchboard button:last-child,.foot .circle,summary,.text-link,.phase button:last-child,.reach a,.calculator input,.pin-3,.photos button')];
+  const avoid = [...document.querySelectorAll('.switchboard button:last-child,.foot .circle,summary,.text-link,.phase button:last-child,.reach a,#leave-inquiry,.calculator input,.pin-3,.photos button')];
   let frame;
   function dock() {
     cancelAnimationFrame(frame);
@@ -97,13 +105,14 @@
     } else {
       input.blur();
       dock();
-      if (restore) launcher.focus({preventScroll:true});
+      if (restore) opener.focus({preventScroll:true});
     }
   }
-  launcher.onclick = () => toggle(panel.hidden);
+  launcher.onclick = () => { opener=launcher; toggle(panel.hidden); };
+  leaveButton.onclick = () => { opener=leaveButton; toggle(true); };
   $('#hide-chat').onclick = () => toggle(false);
   document.addEventListener('click',e=>{
-    if (e.composedPath().some(x=>x===panel||x===launcher||x===tourBar)) return;
+    if (e.composedPath().some(x=>x===panel||x===launcher||x===leaveButton||x===tourBar)) return;
     if (!panel.hidden) toggle(false,false);
     tourBar.hidden=true;
   });

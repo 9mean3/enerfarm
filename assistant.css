@@ -92,3 +92,13 @@ body:has(header.open) #tour-bar,body:has(dialog[open]) #assistant{display:none}
  #assistant .ai-base{padding-bottom:max(9px,env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:355px){#assistant .ai-title svg{display:none}}
+
+#leave-inquiry{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:13px 19px;margin-top:22px;border-radius:8px;background:#fff;color:var(--ink);font-weight:680;font-size:17px;line-height:1.4}
+#leave-inquiry:hover{background:#dcf0ff}
+#leave-inquiry:focus-visible{outline-color:var(--sky)}
+#leave-inquiry svg{width:25px;height:25px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#leave-inquiry svg:last-child{margin-left:12px;width:19px}
+@media(max-width:420px){
+ #leave-inquiry{font-size:16px;padding:12px 15px;gap:7px}
+ #leave-inquiry svg:last-child{margin-left:2px}
+}
