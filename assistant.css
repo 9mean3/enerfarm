@@ -1,0 +1,94 @@
+:root{--bot:64px;--pad:24px;--safe:calc(var(--pad) + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:88px}
+#launcher,#assistant{position:fixed;right:var(--pad);z-index:22;box-shadow:0 12px 42px #042b3240,0 1px 6px #102b2c14}
+#launcher{bottom:var(--safe);height:var(--bot);width:var(--bot);border-radius:50%;color:#fff;background:var(--blue);border:2px solid white;display:grid;place-items:center}
+#launcher:hover{background:#093ca3}
+#launcher svg{width:32px;height:32px;stroke-width:2}
+#launcher span{position:absolute;bottom:calc(100% + 7px);color:#0a2149;background:white;white-space:nowrap;font-weight:730;box-shadow:0 3px 20px #13243c24;padding:4px 10px;border-radius:30px;font-size:13px}
+#launcher:after{content:"AI";position:absolute;right:-2px;top:-2px;border:2px solid white;background:#0a2149;border-radius:50%;width:22px;height:22px;font-size:11px;line-height:22px;font-weight:800}
+#launcher:not(:hover):not(:focus-visible) span{display:none}
+#tour-bar:not([hidden]){display:flex;gap:12px;position:fixed;bottom:var(--safe);z-index:20;left:50%;transform:translateX(-50%);border-radius:28px;background:#0a2149;color:white;align-items:center;padding:8px 13px;font-size:14px;white-space:nowrap;box-shadow:0 4px 18px #14345336}
+#tour-bar button{padding:5px 8px;color:#b9ddff;font-weight:600}
+body:has(dialog[open]) #tour-bar{display:none}
+#launcher[aria-expanded=true] span,body:has(dialog[open]) #launcher,body:has(header.open) #launcher{display:none}
+#assistant{isolation:isolate;overflow:hidden;display:flex;flex-direction:column;width:min(380px,100vw - 24px);border-radius:20px;background:white;color:var(--ink);bottom:calc(var(--bot) + var(--safe) + 14px);height:min(584px,100dvh - var(--bar) - var(--bot) - var(--safe) - 26px);font-size:15px;line-height:1.54;letter-spacing:-.025em}
+#assistant[hidden]{display:none}
+.ai-head,.ai-title,#ask,.ai-head button,#ask button,.choices{display:flex;align-items:center}
+.ai-head{padding:16px 12px 16px 20px;background:#124dcc;color:white}
+.ai-title{gap:10px;flex:1}
+.ai-title svg{width:31px;height:31px}
+.ai-title b{font-size:17px;display:block}
+.ai-title small{color:#e4efff;font-size:12px}
+.ai-head button,#ask button{width:36px;height:36px;justify-content:center;border-radius:50%;flex-shrink:0}
+.ai-head button:hover{background:#ffffff28}
+#reset-chat svg{width:18px}
+#conversation{background:#f1f5fc;overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;padding:18px 16px 14px}
+.turn{margin-bottom:14px;max-width:97%}
+.turn:last-child{margin-bottom:0}
+.turn p{width:fit-content;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:4px 15px 15px 15px;box-shadow:0 1px 3px #0c304315}
+.turn.me{margin-left:auto;width:fit-content;max-width:88%}
+.turn.me p{background:#0a2149;color:white;border-radius:15px 4px 15px 15px}
+.choices{flex-wrap:wrap;gap:6px;margin-top:10px}
+.choices :is(button,a){border:1px solid #abc2ed;border-radius:18px;padding:7px 12px;background:#fff;font-size:14px;font-weight:620;color:#1345ac;line-height:1.35;text-align:left}
+.choices :is(button,a):hover,.choices .primary{color:white;background:#124dcc;border-color:#124dcc}
+.choices button:disabled{opacity:.6;cursor:default}
+.ai-base{padding:13px 16px 14px;border-top:1px solid #dde6e7}
+.ai-base small{color:#566371;margin-top:9px;line-height:1.42;font-size:12px}
+#ask{padding:6px 7px 6px 12px;border-radius:14px;border:1px solid #a8b9c1;gap:6px;align-items:flex-end}
+#ask:focus-within{border-color:#124dcc;box-shadow:0 0 0 1px #124dcc}
+#question{background:none;border:none;resize:none;padding:6px 0;margin:0;max-height:90px;outline:none;line-height:24px}
+#ask button{background:#124dcc;color:white;border-radius:10px}
+#ask button:disabled{color:#566977;background:#e7edec}
+#ask svg{width:19px}
+.ai-found{outline:3px solid #124dcc;outline-offset:5px}
+@media(max-width:920px){
+ :root{--bot:56px;--pad:16px}
+ #launcher span{font-size:13px}
+}
+@media(max-width:600px),(max-height:630px){
+ #assistant:not([hidden])~#launcher{display:none}
+ #assistant{width:min(380px,100vw - 24px);right:12px;top:calc(var(--viewtop,0px) + 12px);height:min(620px,var(--viewheight,100dvh) - 24px);bottom:auto;transform:translateY(max(0px,var(--viewheight,100dvh) - 644px - env(safe-area-inset-bottom,0px)))}
+ body:has(#assistant:not([hidden])){overflow:hidden}
+ .ai-head{padding:10px 9px 10px 15px}
+ .ai-title b{font-size:16px}
+ .ai-base{padding:9px 12px}
+ .ai-title svg{width:25px;height:25px}
+ #conversation{padding:14px}
+ #launcher span{display:none}
+ #tour-bar:not([hidden]){gap:3px;font-size:13px;bottom:calc(var(--safe) + 68px)}
+}
+@media(max-width:400px){
+ #assistant{font-size:14px}
+ .ai-title{gap:6px}
+ .ai-head button{width:31px}
+}
+@media(max-height:450px){.ai-base small,.ai-title small{display:none}.ai-head{padding:5px 12px}}
+#assistant svg,#launcher svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#launcher svg{width:32px;height:32px}
+#assistant .ai-title svg{width:30px;height:30px}
+#assistant #reset-chat svg{width:19px}
+#assistant #ask svg{width:20px}
+#assistant small{display:block}
+#assistant .ai-head button,#assistant #ask button{width:41px;height:41px}
+#assistant button:focus-visible,#assistant a:focus-visible{outline-offset:1px}
+#assistant .ai-head button:focus-visible{outline-color:white}
+#question{flex:1;min-width:0;font:inherit;font-size:16px;line-height:24px;color:var(--ink);padding:8px 0}
+#conversation{min-height:0}
+#ask button:disabled{cursor:default}
+#assistant .choices :is(button,a){min-height:36px;display:inline-flex;align-items:center}
+#assistant .turn p{word-break:normal}
+.ai-found{outline-offset:-4px}
+#tour-bar:not([hidden]){max-width:calc(100% - 20px);white-space:normal;text-align:center;line-height:1.25}
+#tour-bar button{min-height:36px;flex:none}
+#tour-bar b{font-size:13px}
+body:has(header.open) #tour-bar,body:has(dialog[open]) #assistant{display:none}
+@media(max-width:600px){
+ #assistant .ai-head button{width:38px}
+ #assistant .ai-title svg{width:24px}
+ #assistant .ai-title{gap:6px}
+ #assistant .ai-title b{font-size:15px}
+ #assistant .ai-title small{font-size:11px}
+ #assistant .ai-base small{margin-top:6px}
+ #assistant .ai-base{padding-bottom:max(9px,env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:355px){#assistant .ai-title svg{display:none}}
